@@ -1,0 +1,18 @@
+{
+  "name": "datagravity-api",
+  "version": "1.0.0",
+  "description": "DataGravity API for TimeArk, DataArk, and InfoArk modules",
+  "main": "index.js",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "@bundlr-network/client": "^0.9.0",
+    "stripe": "^8.0.0"
+  }
+}
