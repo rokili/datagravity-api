@@ -1,1 +1,32 @@
+# Dependencies
 node_modules
+
+# Next.js
+.next/
+out/
+
+# Development server
+.next/dev/trace
+
+# Environment variables
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Vercel
+.vercel
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Editor directories and files
+.vscode
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw*
