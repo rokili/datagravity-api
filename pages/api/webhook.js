@@ -1,7 +1,8 @@
 import { buffer } from 'micro';
 import Stripe from 'stripe';
 import { WebBundlr } from '@bundlr-network/client';
-import { getCurrentExchangeRates } from '../lib/pricing';
+import { getCurrentExchangeRates } from '../../lib/pricing';
+import { supabase, recordPurchase, recordStorageUsage } from '../../lib/supabase';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET;
@@ -92,6 +93,13 @@ async function handleCheckoutSessionCompleted(session) {
     // Save the permanent URL to your database
     const arweaveUrl = `https://arweave.net/${tx.id}`;
     await savePermanentUrl(session.id, arweaveUrl);
+
+    // Record purchase in Supabase
+    const userId = session.customer || session.customer_email;
+    await recordPurchase(userId, paidAmount, userData.buffer.length, session.id);
+
+    // Record storage usage in Supabase
+    await recordStorageUsage(userId, userData.buffer.length, arweaveUrl, tx.id);
 
     // Send notification email to user
     await sendNotificationEmail(session.customer_email, arweaveUrl);

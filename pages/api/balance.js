@@ -1,4 +1,5 @@
 import { WebBundlr } from '@bundlr-network/client';
+import { supabase, getUserStorageInfo } from '../../lib/supabase';
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') {
@@ -7,6 +8,8 @@ export default async function handler(req, res) {
   }
 
   try {
+    const { userId } = req.query;
+    
     // Initialize Bundlr client for testnet
     const bundlr = new WebBundlr(
       'https://devnet.bundlr.network',
@@ -26,10 +29,17 @@ export default async function handler(req, res) {
     // Convert to AR units
     const arBalance = bundlr.utils.unitConverter(balance);
 
+    // Get user storage info if userId is provided
+    let storageInfo = null;
+    if (userId) {
+      storageInfo = await getUserStorageInfo(userId);
+    }
+
     res.status(200).json({
       success: true,
       balance: arBalance.toString(),
-      rawBalance: balance.toString()
+      rawBalance: balance.toString(),
+      storageInfo
     });
   } catch (error) {
     console.error('Balance check error:', error);
